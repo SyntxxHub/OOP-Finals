@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP 101 Finals – Fill in the Blanks</title>
+<style>
+:root{--purple:#673ab7;--purple2:#7e57c2;--bg:#f0ebf8;--ink:#202124;--muted:#5f6368;--line:#dadce0;--green:#137333;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px Arial,Helvetica,sans-serif;color:var(--ink)}
+.topbar{height:10px;background:var(--purple)}
+.wrap{max-width:790px;margin:28px auto 60px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.hero{border-top:10px solid var(--purple);padding:25px 24px 21px}
+h1{font-size:27px;font-weight:400;margin:0 0 12px}
+h2{font-size:18px;font-weight:500;margin:0 0 8px}
+p{line-height:1.5;margin:7px 0;color:#3c4043}
+.small{font-size:13px;color:var(--muted)}
+.required{color:#d93025}
+.section{padding:19px 22px 8px}
+.section-head{padding:18px 22px;background:#f8f6fc;border-bottom:1px solid #eee}
+.q{padding:17px 22px 19px;border-top:1px solid #eee}
+.q:first-child{border-top:0}
+.q label{display:block;line-height:1.5;margin-bottom:12px}
+.qnum{font-weight:600;margin-right:5px}
+input[type=text]{width:min(100%,480px);border:0;border-bottom:1px solid #9aa0a6;padding:9px 2px;font-size:15px;outline:none;border-radius:0;background:transparent}
+input[type=text]:focus{border-bottom:2px solid var(--purple)}
+input:disabled{color:#202124;opacity:1}
+.progress-wrap{padding:13px 22px;display:flex;align-items:center;gap:12px}
+.progress{height:7px;border-radius:20px;background:#eee;overflow:hidden;flex:1}
+.bar{height:100%;width:0;background:var(--purple);transition:width .2s}
+.actions{display:flex;gap:10px;align-items:center;padding:18px 22px;flex-wrap:wrap}
+button{border:0;border-radius:4px;padding:11px 19px;font-size:14px;font-weight:600;cursor:pointer}
+.primary{background:var(--purple);color:white}
+.secondary{background:#eee;color:#333}
+button:disabled{opacity:.55;cursor:not-allowed}
+.result{display:none;padding:22px}
+.score{font-size:34px;color:var(--purple);margin:5px 0}
+.feedback{font-size:13px;margin-top:7px}
+.correct{color:var(--green);font-weight:600}
+.wrong{color:var(--red);font-weight:600}
+.q.marked-correct{background:#f5fbf6}
+.q.marked-wrong{background:#fff8f7}
+.answer{display:none;margin-top:8px;color:var(--green);font-size:13px;font-weight:600}
+.footer{text-align:center;color:#777;font-size:12px;padding:20px}
+@media(max-width:520px){.wrap{margin-top:14px;padding:0 9px}.hero{padding:21px 18px}h1{font-size:23px}.q{padding:16px 17px}.section-head{padding:16px 17px}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<main class="wrap">
+  <section class="card hero">
+    <h1>OOP 101 – Finals Reviewer</h1>
+    <p><b>Fill in the Blanks</b></p>
+    <p>Four Pillars of OOP and the Hotel Management System Java program.</p>
+    <p class="small">Type your answers in the boxes. Complete the form, then click <b>Submit</b> once to check your answers and reveal the answer key.</p>
+    <p class="small"><span class="required">*</span> Required</p>
+  </section>
+  <section class="card progress-wrap">
+    <span class="small" id="progressText">0 of 50 answered</span>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+  </section>
+  <div id="form"></div>
+  <section class="card actions">
+    <button class="primary" id="submitBtn">Submit</button>
+    <button class="secondary" id="resetBtn" type="button">Clear form</button>
+    <span class="small" id="status"></span>
+  </section>
+  <section class="card result" id="result">
+    <div class="small">Your score</div>
+    <div class="score" id="score">0 / 50</div>
+    <p id="message"></p>
+    <p class="small">Correct answers are shown under each question. Spelling and Java capitalization matter, except for answers checked without case sensitivity.</p>
+  </section>
+  <div class="footer">OOP 101 • Practice reviewer based on the uploaded 7-page OOP101 Finals Reviewer PDF</div>
+</main>
+<script>
+const sections = [
+{title:"Section 1 – Four Pillars and Core Keywords",items:[
+["The four pillars of OOP are Encapsulation, Abstraction, Inheritance, and ________.","Polymorphism"],
+["The OOP principle that restricts direct access to internal data is ________.","Encapsulation"],
+["The OOP principle that hides implementation details is ________.","Abstraction"],
+["The OOP principle that allows a subclass to reuse fields and concrete methods is ________.","Inheritance"],
+["The OOP principle that allows different objects to provide specific behaviors is ________.","Polymorphism"],
+["The keyword used by a subclass to inherit from a parent class is ________.","extends"],
+["The keyword used by a class to fulfill an interface contract is ________.","implements"],
+["The keyword used to refer to the current object is ________.","this"],
+["The keyword used to call a parent class constructor is ________.","super"],
+["The annotation used when a subclass or implementing class provides its own method implementation is ________.","@Override"]
+]},
+{title:"Section 2 – Encapsulation, Abstraction, and Interfaces",items:[
+["The access modifier used for fields such as pricePerStay and roomType in HotelRoom is ________.","private"],
+["A special method whose name matches the class name and has no return type is a ________.","constructor"],
+["In this assignment, this.fieldName = fieldName assigns a parameter to an ________ variable.","instance"],
+["A Java type used to restrict a variable to a fixed set of constants is an ________.","enum"],
+["The class declaration form used for an incomplete blueprint is ________ class.","abstract"],
+["An abstract method has no method ________.","body"],
+["An abstract class cannot be instantiated ________ using new.","directly"],
+["A Java contract of behaviors is called an ________.","interface"],
+["A class that implements an interface must override every interface ________.","method"],
+["An abstract class can contain regular fields, constructors, concrete methods, and ________ methods.","abstract"]
+]},
+{title:"Section 3 – Hotel Management System Interfaces and Enums",items:[
+["The interface that defines bookRoom() and cancelBooking() is ________.","Bookable"],
+["The interface that defines cleanRoom() is ________.","Maintainable"],
+["The interface that defines reviewRoom() is ________.","Reviewable"],
+["The booking method in the Bookable interface is ________.","bookRoom()"],
+["The cancellation method in the Bookable interface is ________.","cancelBooking()"],
+["The cleaning method in the Maintainable interface is ________.","cleanRoom()"],
+["The reviewing method in the Reviewable interface is ________.","reviewRoom()"],
+["The enum containing AVAILABLE and OCCUPIED is ________.","RoomStatus"],
+["The enum containing STANDARD, DELUXE, and SUITE is ________.","RoomType"],
+["The initial RoomStatus assigned in the HotelRoom constructor is ________.","AVAILABLE"]
+]},
+{title:"Section 4 – HotelRoom Class and Subclasses",items:[
+["The abstract base class that implements all three interfaces is ________.","HotelRoom"],
+["The first private field in HotelRoom is roomNumber, whose data type is ________.","int"],
+["The data type of the roomType field is ________.","RoomType"],
+["The data type of pricePerStay is ________.","double"],
+["The data type of status is ________.","RoomStatus"],
+["The abstract method that each room subclass must implement is ________.","displayFeatures()"],
+["The concrete method that prints room number, type, price, and status is ________.","displayDetails()"],
+["The class for standard accommodations is ________.","StandardRoom"],
+["The class for deluxe accommodations is ________.","DeluxeRoom"],
+["The class for suite accommodations is ________.","SuiteRoom"]
+]},
+{title:"Section 5 – Constructors, Room Details, and Conference Hall",items:[
+["Inside the StandardRoom constructor, the parent constructor is called using ________.","super(roomNumber, RoomType.STANDARD, 1500.00);"],
+["The StandardRoom price in the PDF is ________.","1500.00"],
+["The DeluxeRoom price in the PDF is ________.","2500.00"],
+["The SuiteRoom price in the PDF is ________.","5000.00"],
+["One StandardRoom feature is Work Desk; the other is ________.","WiFi Access"],
+["One DeluxeRoom feature is Balcony; the other is ________.","Complimentary Breakfast"],
+["One SuiteRoom feature is Living Room Area; the other is ________.","Multiple Bathrooms"],
+["The class that implements Bookable, Maintainable, and Reviewable without extending HotelRoom is ________.","ConferenceHall"],
+["The hallName field in ConferenceHall has data type ________.","String"],
+["The isBooked field in ConferenceHall has data type ________.","boolean"]
+]},
+{title:"Section 6 – Main Class and Code Analysis",items:[
+["The Java keyword used to create an object is ________.","new"],
+["In HotelRoom room = new SuiteRoom(920);, the reference type is ________.","HotelRoom"],
+["In HotelRoom room = new SuiteRoom(920);, the actual object class is ________.","SuiteRoom"],
+["Assigning a child object to a parent reference is called ________.","Upcasting"],
+["The compiler checks the ________ type to determine which methods can be called.","reference"],
+["Calling reviewRoom() through a Bookable reference fails because reviewRoom() is not declared in ________.","Bookable"],
+["To fix the previous error, the reference can be declared as ConferenceHall or ________.","Reviewable"],
+["The class Main contains the program entry point named ________.","main"],
+["The parameter in public static void main(String[] args) is an array of ________.","String"],
+["To display the suite room's number, type, price, and status, the Main class calls ________.","displayDetails()"]
+]}
+];
+
+const form = document.getElementById('form');
+let submitted = false;
+let questionIndex = 0;
+const questions = [];
+sections.forEach((section,si)=>{
+  const card=document.createElement('section'); card.className='card';
+  const head=document.createElement('div'); head.className='section-head';
+  head.innerHTML=`<h2>${section.title}</h2><p class="small">${section.items.length} questions</p>`;
+  card.appendChild(head);
+  section.items.forEach((item)=>{
+    const q={prompt:item[0],answer:item[1],id:'q'+questionIndex};
+    questions.push(q);
+    const wrap=document.createElement('div'); wrap.className='q'; wrap.dataset.qid=q.id;
+    const label=document.createElement('label');
+    label.innerHTML=`<span class="qnum">${questionIndex+1}.</span>${q.prompt} <span class="required">*</span>`;
+    const input=document.createElement('input'); input.type='text'; input.id=q.id; input.autocomplete='off'; input.placeholder='Your answer';
+    const feedback=document.createElement('div'); feedback.className='feedback'; feedback.id=q.id+'-feedback';
+    const answer=document.createElement('div'); answer.className='answer'; answer.id=q.id+'-answer'; answer.textContent='Correct answer: '+q.answer;
+    wrap.append(label,input,feedback,answer); card.appendChild(wrap);
+    questionIndex++;
+  });
+  form.appendChild(card);
+});
+const total=questions.length;
+document.getElementById('progressText').textContent=`0 of ${total} answered`;
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  if(submitted)return;
+  let score=0,answered=0;
+  questions.forEach(q=>{
+    const input=document.getElementById(q.id);
+    const val=input.value.trim();
+    const card=input.closest('.q');
+    const feedback=document.getElementById(q.id+'-feedback');
+    const answer=document.getElementById(q.id+'-answer');
+    if(val)answered++;
+    const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[“”"]/g,'"');
+    const accepted=[q.answer];
+    // Accept the short enum / class / method keyword when the question asks for it;
+    // the super(...) constructor item is checked exactly after whitespace normalization.
+    const correct=accepted.some(a=>norm(a)===norm(val));
+    input.disabled=true;
+    answer.style.display='block';
+    if(correct){score++;card.classList.add('marked-correct');feedback.textContent='Correct';feedback.className='feedback correct';}
+    else{card.classList.add('marked-wrong');feedback.textContent=val?'Not quite':'Not answered';feedback.className='feedback wrong';}
+  });
+  submitted=true;
+  document.getElementById('score').textContent=`${score} / ${total}`;
+  document.getElementById('message').textContent=score===total?'Excellent! You got everything correct.':score>=Math.ceil(total*.8)?'Good work! Review the items you missed.':'Keep practicing. Read the answer key under each question and try again.';
+  document.getElementById('result').style.display='block';
+  document.getElementById('submitBtn').disabled=true;
+  document.getElementById('status').textContent='Submitted';
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  questions.forEach(q=>{
+    const input=document.getElementById(q.id);input.disabled=false;input.value='';
+    const card=input.closest('.q');card.classList.remove('marked-correct','marked-wrong');
+    document.getElementById(q.id+'-feedback').textContent='';
+    document.getElementById(q.id+'-answer').style.display='none';
+  });
+  submitted=false;document.getElementById('result').style.display='none';
+  document.getElementById('submitBtn').disabled=false;document.getElementById('status').textContent='';
+  updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+});
+function updateProgress(){
+ const n=questions.filter(q=>document.getElementById(q.id).value.trim()).length;
+ document.getElementById('progressText').textContent=`${n} of ${total} answered`;
+ document.getElementById('progressBar').style.width=(n/total*100)+'%';
+}
+questions.forEach(q=>document.getElementById(q.id).addEventListener('input',updateProgress));
+updateProgress();
+</script>
+</body>
+</html>
